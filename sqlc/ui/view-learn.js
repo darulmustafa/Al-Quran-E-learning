@@ -171,6 +171,7 @@
             '</div>';
           }).join('') +
         '</div>' +
+        '<div class="notice notice-info mt-md"><strong>নোট (কেন ৮৭-এর বদলে ৮৪টি পূর্ণ হরকত?):</strong> আলিফ (ا) নিজে হরকত নেয় না; আলিফে যবর/যের/পেশ দিলে সেটি হামযা (<span class="ar-text">أَ / إِ / أُ</span>) হিসেবে উচ্চারিত হয়। তাই পুনরাবৃত্তি ছাড়াই ২৮টি হরকতযোগ্য হরফ × ৩ = <strong>৮৪টি পূর্ণ হরকত উদাহরণ ও অডিও স্লট</strong> যুক্ত করা হয়েছে!</div>' +
         '<div class="mt-md"><button type="button" class="btn btn-primary btn-sm" data-complete-step="explanation">ভিজ্যুয়াল উদাহরণে যান →</button></div>' +
       '</div>';
     }
