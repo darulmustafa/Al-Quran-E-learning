@@ -1,0 +1,44 @@
+/* Al Quran Kareem — SQLC Design Tokens */
+:root {
+  --color-primary: #075b42;
+  --color-primary-dark: #054431;
+  --color-secondary: #087b55;
+  --color-gold: #c49a42;
+  --color-gold-soft: #f5ebd2;
+  --color-gold-text: #7c5f1f;
+
+  --color-bg: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f0ece2;
+  --color-border: #e2dccf;
+
+  --color-text: #182721;
+  --color-text-muted: #52645d;
+  --color-text-inverse: #ffffff;
+
+  --color-success: #0d7a51;
+  --color-success-bg: #e5f6ee;
+  --color-warning: #a96d0d;
+  --color-warning-bg: #fdf3dc;
+  --color-danger: #a83232;
+  --color-danger-bg: #fbeaea;
+  --color-info: #1d5d82;
+  --color-info-bg: #e7f2f8;
+
+  --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+  --font-bangla: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-english: 'Poppins', system-ui, -apple-system, sans-serif;
+  --arabic-scale: 1;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 6px rgba(7, 46, 34, 0.06);
+  --shadow-md: 0 8px 24px rgba(7, 46, 34, 0.09);
+
+  --sidebar-width: 260px;
+  --topbar-height: 60px;
+  --bottomnav-height: 66px;
+}
