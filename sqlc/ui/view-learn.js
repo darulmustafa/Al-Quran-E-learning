@@ -44,7 +44,7 @@
         '<div class="small mt-sm"><strong>কুরআনিক শব্দ:</strong> <span class="ar-text" style="font-size:1.55rem;color:var(--color-primary);">' + esc(letter.example_word) + '</span> — ' + esc(letter.example_word_meaning_bn) + '</div>' +
       '</div>' +
       '<div class="flex-wrap mt-md">' +
-        '<button type="button" class="btn btn-primary btn-sm" id="modal-play-letter">' + UI.icons.volume + ' <span>TTS প্রিভিউ শুনুন</span></button>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="modal-play-letter">' + UI.icons.volume + ' <span>' + (SQLC.AudioService.getAllAudioSlots().some(function (a) { return a.id === letter.audio_ref_id && a.url; }) ? 'অডিও শুনুন (MP3)' : 'TTS প্রিভিউ শুনুন') + '</span></button>' +
         '<button type="button" class="btn btn-gold btn-sm" id="modal-bookmark-letter">' + UI.icons.star + ' <span>' + (isBookmarked ? 'বুকমার্ক সরান' : 'বুকমার্ক করুন') + '</span></button>' +
       '</div>' +
       '<div class="tiny muted mt-sm">* দ্রষ্টব্য: সঠিক মাখরাজ ও তাজবীদের জন্য অভিজ্ঞ কুরআন শিক্ষকের কাছ থেকে সরাসরি উচ্চারণ যাচাই করুন।</div>';
@@ -252,15 +252,36 @@
 
     if (stepId === 'audio') {
       var cap = SQLC.AudioService.getCapability();
-      var samples = mod.id === 'LM-03'
-        ? [{ label: 'Fatha (যবর): بَ تَ جَ', text: 'بَ تَ جَ' }, { label: 'Kasra (যের): بِ تِ حِ', text: 'بِ تِ حِ' }, { label: 'Damma (পেশ): بُ تُ جُ', text: 'بُ تُ جُ' }]
-        : [{ label: 'ا ب ت ث ج', text: 'أَلِف، بَاء، تَاء، ثَاء، جِيم' }, { label: 'ح خ د ذ ر', text: 'حَاء، خَاء، دَال، ذَال، رَاء' }, { label: 'س ش ص ض ط', text: 'سِين، شِين، صَاد، ضَاد، طَاء' }];
+      if (mod.id === 'LM-01' || mod.id === 'LM-02') {
+        return '<div class="card">' +
+          '<h3>৩. রেফারেন্স অডিও (২৯টি হরফের MP3)</h3>' +
+          '<div class="notice notice-success mt-sm">' +
+            '<strong>সক্রিয়:</strong> ২৯টি হিজাইয়া হরফের আসল MP3 অডিও যুক্ত হয়েছে। যে কোনো হরফে ট্যাপ করে শুনুন (Settings থেকে একবারে অফলাইনে ক্যাশও করতে পারবেন)।' +
+          '</div>' +
+          '<div class="letters-grid mt-md">' +
+            letters.map(function (l) {
+              return '<button type="button" class="letter-tile" data-tts="' + esc(l.name_ar) + '" data-audio-id="' + esc(l.audio_ref_id) + '">' +
+                '<span class="letter-glyph">' + esc(l.glyph) + '</span>' +
+                '<span class="letter-name">' + esc(l.name_bn) + '</span>' +
+                '<span class="tiny" style="color:var(--color-primary);">' + UI.icons.volume + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="mt-md"><button type="button" class="btn btn-primary btn-sm" data-complete-step="audio">অনুশীলন ধাপে যান →</button></div>' +
+        '</div>';
+      }
+
+      var samples = [
+        { label: 'Fatha (যবর): بَ تَ جَ', text: 'بَ تَ جَ' },
+        { label: 'Kasra (যের): بِ تِ حِ', text: 'بِ تِ حِ' },
+        { label: 'Damma (পেশ): بُ تُ جُ', text: 'بُ تُ جُ' }
+      ];
 
       return '<div class="card">' +
-        '<h3>৩. রেফারেন্স অডিও</h3>' +
+        '<h3>৩. রেফারেন্স অডিও (হরকত)</h3>' +
         '<div class="notice notice-warning mt-sm">' +
-          '<strong>স্বচ্ছতা বিজ্ঞপ্তি:</strong> ফেজ ১-এ কোনো বান্ডেলকৃত ক্বারীর রেকর্ডিং যুক্ত নেই। নিচের বাটনটি আপনার ডিভাইসের <strong>Web Speech TTS</strong> ব্যবহার করে কেবল সহায়ক প্রিভিউ শোনানোর চেষ্টা করবে। ' +
-          'ডিভাইস অবস্থা: ' + (cap.hasArabicTtsVoice ? 'আরবি TTS ভয়েস পাওয়া গেছে (' + esc(cap.arabicVoiceName) + ')' : 'নির্দিষ্ট আরবি TTS ভয়েস পাওয়া যায়নি (প্রকৃত ক্বারী অডিও ফেজ ২-এ যুক্ত হবে)।') +
+          '<strong>স্বচ্ছতা বিজ্ঞপ্তি:</strong> হরকতের ৮৪টি MP3 স্লট প্রস্তুত আছে তবে এখনো আপলোড হয়নি। আপাতত ডিভাইস <strong>Web Speech TTS</strong> প্রিভিউ চেষ্টা করবে। ' +
+          'ডিভাইস অবস্থা: ' + (cap.hasArabicTtsVoice ? 'আরবি TTS ভয়েস পাওয়া গেছে (' + esc(cap.arabicVoiceName) + ')' : 'নির্দিষ্ট আরবি TTS ভয়েস পাওয়া যায়নি।') +
         '</div>' +
         '<div class="mt-md">' +
           samples.map(function (s) {

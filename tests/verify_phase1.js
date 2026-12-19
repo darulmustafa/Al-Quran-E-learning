@@ -270,18 +270,24 @@ async function main() {
     }
   });
 
-  await checkAsync('AudioService exposes 114 complete pending slots (29 letters + 84 harakat + 1 ayah)', async () => {
+  await checkAsync('AudioService exposes 114 slots with 29 linked Hijaiyah MP3 files', async () => {
     const slots = SQLC.AudioService.getAllAudioSlots();
     assert.strictEqual(slots.length, 114);
-    assert.strictEqual(slots.filter(s => s.entity_type === 'letter').length, 29);
+    const letterSlots = slots.filter(s => s.entity_type === 'letter');
+    assert.strictEqual(letterSlots.length, 29);
+    for (const s of letterSlots) {
+      assert(s.url && s.url.endsWith('.mp3'), 'Expected MP3 URL for ' + s.id);
+      const diskPath = path.join(ROOT, s.url);
+      assert(fs.existsSync(diskPath), 'Missing MP3 file on disk: ' + s.url);
+      assert(fs.statSync(diskPath).size > 1000, 'MP3 file too small: ' + s.url);
+    }
     assert.strictEqual(slots.filter(s => s.entity_type === 'harakat_example').length, 84);
     assert.strictEqual(slots.filter(s => s.entity_type === 'ayah').length, 1);
     const sum = await SQLC.AudioService.getCacheSummary();
-    assert.strictEqual(sum.configuredCount, 0);
+    assert.strictEqual(sum.configuredCount, 29);
     assert.strictEqual(sum.totalSlots, 114);
     const res = await SQLC.AudioService.cacheAllAudio();
     assert.strictEqual(res.ok, false);
-    assert.strictEqual(res.downloaded, 0);
     assert(SQLC.AudioService.getTtsInstallGuideHtml().includes('Arabic'));
   });
 

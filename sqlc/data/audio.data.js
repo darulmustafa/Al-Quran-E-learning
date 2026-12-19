@@ -7,328 +7,328 @@
   global.SQLC = global.SQLC || {};
   global.SQLC.Data = global.SQLC.Data || {};
   global.SQLC.Data.referenceAudio = {
-  "schema_version": "1.2",
-  "note_bn": "সম্পূর্ণ ১১৪টি অডিও স্লট প্রস্তুত: ২৯টি হরফ (L-01..L-29) + ৮৪টি হরকত (২৮টি হরকতযোগ্য হরফ × ৩: যবর, যের, পেশ; আলিফ নিজে হরকত নেয় না বলে হামযা أَ/إِ/أُ দিয়ে একবারেই রাখা হয়েছে) + ১টি আয়াত (সূরা আল-ফাতিহা ১:১)।",
-  "note_en": "Complete 114 audio slots prepared: 29 letters + 84 vowelized Harakat forms (28 vowel-taking letters x 3; Alif takes no vowel so Hamza أَ/إِ/أُ is included once without duplication) + 1 Ayah demo (Al-Fatihah 1:1).",
+  "schema_version": "1.3",
+  "note_bn": "২৯টি হিজাইয়া হরফের আসল MP3 অডিও সক্রিয় করা হয়েছে (assets/audio/letters/L-01.mp3..L-29.mp3)। বাকি ৮৪টি হরকত ও ১টি আয়াত স্লট আপলোডের জন্য প্রস্তুত আছে।",
+  "note_en": "All 29 Hijaiyah letter MP3 recordings are linked and ready for offline caching (84 Harakat + 1 Ayah slots remain pending).",
   "items": [
     {
       "id": "AUD-L-01",
       "entity_type": "letter",
       "entity_id": "L-01",
       "suggested_path": "./assets/audio/letters/L-01.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-01.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "أَلِف",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-02",
       "entity_type": "letter",
       "entity_id": "L-02",
       "suggested_path": "./assets/audio/letters/L-02.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-02.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "بَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-03",
       "entity_type": "letter",
       "entity_id": "L-03",
       "suggested_path": "./assets/audio/letters/L-03.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-03.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "تَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-04",
       "entity_type": "letter",
       "entity_id": "L-04",
       "suggested_path": "./assets/audio/letters/L-04.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-04.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "ثَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-05",
       "entity_type": "letter",
       "entity_id": "L-05",
       "suggested_path": "./assets/audio/letters/L-05.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-05.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "جِيم",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-06",
       "entity_type": "letter",
       "entity_id": "L-06",
       "suggested_path": "./assets/audio/letters/L-06.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-06.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "حَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-07",
       "entity_type": "letter",
       "entity_id": "L-07",
       "suggested_path": "./assets/audio/letters/L-07.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-07.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "خَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-08",
       "entity_type": "letter",
       "entity_id": "L-08",
       "suggested_path": "./assets/audio/letters/L-08.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-08.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "دَال",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-09",
       "entity_type": "letter",
       "entity_id": "L-09",
       "suggested_path": "./assets/audio/letters/L-09.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-09.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "ذَال",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-10",
       "entity_type": "letter",
       "entity_id": "L-10",
       "suggested_path": "./assets/audio/letters/L-10.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-10.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "رَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-11",
       "entity_type": "letter",
       "entity_id": "L-11",
       "suggested_path": "./assets/audio/letters/L-11.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-11.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "زَاي",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-12",
       "entity_type": "letter",
       "entity_id": "L-12",
       "suggested_path": "./assets/audio/letters/L-12.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-12.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "سِين",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-13",
       "entity_type": "letter",
       "entity_id": "L-13",
       "suggested_path": "./assets/audio/letters/L-13.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-13.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "شِين",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-14",
       "entity_type": "letter",
       "entity_id": "L-14",
       "suggested_path": "./assets/audio/letters/L-14.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-14.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "صَاد",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-15",
       "entity_type": "letter",
       "entity_id": "L-15",
       "suggested_path": "./assets/audio/letters/L-15.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-15.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "ضَاد",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-16",
       "entity_type": "letter",
       "entity_id": "L-16",
       "suggested_path": "./assets/audio/letters/L-16.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-16.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "طَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-17",
       "entity_type": "letter",
       "entity_id": "L-17",
       "suggested_path": "./assets/audio/letters/L-17.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-17.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "ظَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-18",
       "entity_type": "letter",
       "entity_id": "L-18",
       "suggested_path": "./assets/audio/letters/L-18.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-18.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "عَيْن",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-19",
       "entity_type": "letter",
       "entity_id": "L-19",
       "suggested_path": "./assets/audio/letters/L-19.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-19.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "غَيْن",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-20",
       "entity_type": "letter",
       "entity_id": "L-20",
       "suggested_path": "./assets/audio/letters/L-20.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-20.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "فَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-21",
       "entity_type": "letter",
       "entity_id": "L-21",
       "suggested_path": "./assets/audio/letters/L-21.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-21.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "قَاف",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-22",
       "entity_type": "letter",
       "entity_id": "L-22",
       "suggested_path": "./assets/audio/letters/L-22.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-22.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "كَاف",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-23",
       "entity_type": "letter",
       "entity_id": "L-23",
       "suggested_path": "./assets/audio/letters/L-23.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-23.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "لَام",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-24",
       "entity_type": "letter",
       "entity_id": "L-24",
       "suggested_path": "./assets/audio/letters/L-24.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-24.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "مِيم",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-25",
       "entity_type": "letter",
       "entity_id": "L-25",
       "suggested_path": "./assets/audio/letters/L-25.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-25.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "نُون",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-26",
       "entity_type": "letter",
       "entity_id": "L-26",
       "suggested_path": "./assets/audio/letters/L-26.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-26.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "هَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-27",
       "entity_type": "letter",
       "entity_id": "L-27",
       "suggested_path": "./assets/audio/letters/L-27.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-27.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "وَاو",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-28",
       "entity_type": "letter",
       "entity_id": "L-28",
       "suggested_path": "./assets/audio/letters/L-28.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-28.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "يَاء",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-L-29",
       "entity_type": "letter",
       "entity_id": "L-29",
       "suggested_path": "./assets/audio/letters/L-29.mp3",
-      "url": null,
+      "url": "./assets/audio/letters/L-29.mp3",
       "reciter": null,
       "license": null,
       "fallback_text_ar": "هَمْزَة",
-      "verification_status": "pending_verified_recording"
+      "verification_status": "uploaded_pending_teacher_review"
     },
     {
       "id": "AUD-H-01-L-02",

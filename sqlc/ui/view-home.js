@@ -127,7 +127,7 @@
         '<div class="notice notice-info mt-lg">' +
           '<strong>' + UI.bi('সিস্টেম তথ্য:', 'System Status:', false) + '</strong> ' +
           'অফলাইন স্টোরেজ সক্রিয় (<code>' + esc(SQLC.DB.getBackend()) + '</code>)। মূল্যায়িত দক্ষতা: ' + assessedCount + '/' + skills.length + '। ' +
-          'এই ফেজে যাচাইকৃত ক্বারীর অডিও ও AI তাজবীদ মূল্যায়ন এখনও যুক্ত করা হয়নি—কোনো ভুয়া স্কোর বা অডিও তৈরি করা হয় না।' +
+          '২৯টি হিজাইয়া হরফের MP3 অডিও যুক্ত হয়েছে; ৮৪টি হরকত, ১টি আয়াত অডিও ও AI তাজবীদ মূল্যায়ন (STE) পরবর্তী ধাপে যুক্ত হবে।' +
         '</div>';
 
       container.innerHTML = html;

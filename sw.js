@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var APP_CACHE = 'sqlc-app-v1';
+var APP_CACHE = 'sqlc-app-v2';
 var AUDIO_CACHE = 'sqlc-audio-v1';
 
 var APP_SHELL_FILES = [

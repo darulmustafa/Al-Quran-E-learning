@@ -28,7 +28,8 @@
             front: ex.text,
             title: ex.sound_bn + ' (' + ex.sound_en + ')',
             sub: h.name_bn + ' — ' + h.sound_bn,
-            tts: ex.text
+            tts: ex.text,
+            audioRefId: 'AUD-' + ex.id
           });
         });
       });
@@ -39,7 +40,8 @@
         front: l.glyph,
         title: l.name_bn + ' (' + l.name_en + ')',
         sub: l.makhraj_group + ': ' + l.makhraj_bn,
-        tts: l.name_ar
+        tts: l.name_ar,
+        audioRefId: l.audio_ref_id
       };
     });
   }
@@ -93,7 +95,7 @@
         SQLC.Views.practice(container);
       });
       document.getElementById('btn-fc-tts').addEventListener('click', function () {
-        UI.playWithFeedback(card.tts);
+        UI.playWithFeedback(card.tts, card.audioRefId);
       });
       return Promise.resolve();
     }
