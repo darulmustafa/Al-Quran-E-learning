@@ -1,0 +1,19 @@
+{
+  "name": "Al Quran Kareem — SQLC",
+  "short_name": "Quran SQLC",
+  "description": "Adaptive Quran Learning & Recitation Foundation (Salamot Quran Learning Core)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ef",
+  "theme_color": "#075b42",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

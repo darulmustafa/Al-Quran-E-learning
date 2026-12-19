@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#075b42">
+  <meta name="description" content="Al Quran Kareem — Salamot Quran Learning Core (SQLC): Adaptive Quran Learning Foundation">
+  <title>Al Quran Kareem — SQLC</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+
+  <!-- Preferred Fonts (graceful offline fallback defined in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular SQLC Stylesheets -->
+  <link rel="stylesheet" href="./sqlc/css/variables.css">
+  <link rel="stylesheet" href="./sqlc/css/base.css">
+  <link rel="stylesheet" href="./sqlc/css/layout.css">
+  <link rel="stylesheet" href="./sqlc/css/components.css">
+</head>
+<body data-lang="both">
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn" id="btn-open-sidebar" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <img src="./assets/icons/icon.svg" alt="SQLC" class="brand-mark">
+        <div class="topbar-title">
+          <strong>Al Quran Kareem</strong>
+          <span>SQLC • Phase 1</span>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-nav="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar / Navigation Drawer (All 8 Main Navigation Items) -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <img src="./assets/icons/icon.svg" alt="Al Quran Kareem" class="brand-mark">
+          <div>
+            <strong>Al Quran Kareem</strong>
+            <small>Salamot Quran Learning Core</small>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-sidebar" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div>SQLC v1.0.0-phase1</div>
+        <div>Offline-first • Free &amp; Open</div>
+      </div>
+    </aside>
+
+    <!-- Main View Content -->
+    <main class="main-wrap">
+      <div class="main-inner" id="view-container">
+        <div class="card text-center muted small">Al Quran Kareem — SQLC চালু হচ্ছে...</div>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Quick Navigation"></nav>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- 1. Config -->
+  <script src="./sqlc/config/app-config.js"></script>
+
+  <!-- 2. file://-safe Data Loaders (mirrors sqlc/data/json/*.json) -->
+  <script src="./sqlc/data/hijaiyah.data.js"></script>
+  <script src="./sqlc/data/harakat.data.js"></script>
+  <script src="./sqlc/data/modules.data.js"></script>
+  <script src="./sqlc/data/placement.data.js"></script>
+  <script src="./sqlc/data/tajweed.data.js"></script>
+  <script src="./sqlc/data/quran-demo.data.js"></script>
+  <script src="./sqlc/data/audio.data.js"></script>
+
+  <!-- 3. Core Services -->
+  <script src="./sqlc/core/event-bus.js"></script>
+  <script src="./sqlc/core/db-schema.js"></script>
+  <script src="./sqlc/core/db-service.js"></script>
+  <script src="./sqlc/core/seed-service.js"></script>
+  <script src="./sqlc/core/audio-service.js"></script>
+
+  <!-- 4. Learning & Adaptive Engines -->
+  <script src="./sqlc/engines/skill-tracker.js"></script>
+  <script src="./sqlc/engines/adaptive-engine.js"></script>
+  <script src="./sqlc/engines/assessment-engine.js"></script>
+  <script src="./sqlc/engines/learning-engine.js"></script>
+  <script src="./sqlc/engines/ayah-map-engine.js"></script>
+  <script src="./sqlc/engines/ste-placeholder.js"></script>
+
+  <!-- 5. UI Helpers & Views -->
+  <script src="./sqlc/ui/ui-helpers.js"></script>
+  <script src="./sqlc/ui/view-home.js"></script>
+  <script src="./sqlc/ui/view-learn.js"></script>
+  <script src="./sqlc/ui/view-read.js"></script>
+  <script src="./sqlc/ui/view-practice.js"></script>
+  <script src="./sqlc/ui/view-assessment.js"></script>
+  <script src="./sqlc/ui/view-progress.js"></script>
+  <script src="./sqlc/ui/view-bookmarks.js"></script>
+  <script src="./sqlc/ui/view-settings.js"></script>
+
+  <!-- 6. Bootstrapper -->
+  <script src="./sqlc/app.js"></script>
+</body>
+</html>
