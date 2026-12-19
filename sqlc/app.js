@@ -133,6 +133,8 @@
       self.bindGlobalEvents();
       self.renderNav();
 
+      SQLC.AudioService.registerServiceWorker();
+
       SQLC.DB.init()
         .then(function () {
           return SQLC.SeedService.seedAll();

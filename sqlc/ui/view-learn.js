@@ -52,7 +52,7 @@
     UI.showModal(letter.id + ' — ' + letter.name_bn, body);
 
     document.getElementById('modal-play-letter').addEventListener('click', function () {
-      UI.playWithFeedback(letter.name_ar);
+      UI.playWithFeedback(letter.name_ar, letter.audio_ref_id);
     });
     document.getElementById('modal-bookmark-letter').addEventListener('click', function () {
       SQLC.SkillTracker.toggleBookmark('letter', letter.id, letter.name_bn + ' (' + letter.glyph + ')', letter.name_en, { glyph: letter.glyph })
@@ -224,7 +224,7 @@
             '<p class="small muted mt-sm">' + esc(h.explanation_bn) + '</p>' +
             '<div class="letters-grid mt-sm">' +
               h.examples.map(function (ex) {
-                return '<button type="button" class="letter-tile" data-tts="' + esc(ex.text) + '">' +
+                return '<button type="button" class="letter-tile" data-tts="' + esc(ex.text) + '" data-audio-id="AUD-' + esc(ex.id) + '">' +
                   '<span class="letter-glyph">' + esc(ex.text) + '</span>' +
                   '<span class="letter-name">' + esc(ex.sound_bn) + '</span>' +
                   '<span class="tiny muted">' + esc(ex.sound_en) + '</span>' +
@@ -516,7 +516,7 @@
 
       container.querySelectorAll('[data-tts]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          UI.playWithFeedback(btn.getAttribute('data-tts'));
+          UI.playWithFeedback(btn.getAttribute('data-tts'), btn.getAttribute('data-audio-id'));
         });
       });
 

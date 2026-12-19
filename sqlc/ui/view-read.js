@@ -116,7 +116,7 @@
       });
 
       document.getElementById('btn-play-ayah').addEventListener('click', function () {
-        UI.playWithFeedback(map.ayah.text_ar);
+        UI.playWithFeedback(map.ayah.text_ar, map.ayah.audio_ref_id);
       });
 
       document.getElementById('btn-bm-ayah').addEventListener('click', function () {

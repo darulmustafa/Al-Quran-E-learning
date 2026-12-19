@@ -80,13 +80,17 @@
     if (el && el.parentNode) el.parentNode.removeChild(el);
   }
 
-  function playWithFeedback(arabicText) {
+  function playWithFeedback(arabicText, audioRefId) {
     var settings = (SQLC.App && SQLC.App.state && SQLC.App.state.settings) || SQLC.Config.DEFAULT_SETTINGS;
     return SQLC.AudioService.playArabic(arabicText, {
+      audioRefId: audioRefId || null,
       allowTts: settings.enableDeviceTts !== false,
       rate: settings.ttsRate || 0.78
     }).then(function (res) {
       toast(res.message_bn);
+      if (!res.ok && res.needsTtsGuide) {
+        showModal('আরবি অডিও ও TTS নির্দেশনা', SQLC.AudioService.getTtsInstallGuideHtml());
+      }
       return res;
     });
   }

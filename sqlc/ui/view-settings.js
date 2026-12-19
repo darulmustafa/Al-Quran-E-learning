@@ -14,11 +14,17 @@
 
     return Promise.all([
       SQLC.DB.get('app_settings', 'global'),
-      SQLC.DB.getDiagnostics()
+      SQLC.DB.getDiagnostics(),
+      SQLC.AudioService.getCacheSummary()
     ]).then(function (res) {
       var s = Object.assign({}, SQLC.Config.DEFAULT_SETTINGS, res[0] || {});
       var diag = res[1];
+      var cacheSum = res[2];
       var audioCap = SQLC.AudioService.getCapability();
+      var swLabel = cacheSum.swState === 'registered' ? 'সক্রিয় (Registered)'
+        : cacheSum.swState === 'file_protocol_skipped' ? 'file:// (HopWeb) — স্কিপড'
+        : cacheSum.swState === 'unsupported' ? 'সমর্থিত নয়'
+        : cacheSum.swState;
 
       var html =
         '<h1 style="font-size:1.35rem;color:var(--color-primary-dark);">' + UI.bi('সেটিংস ও ডাটা ব্যবস্থাপনা', 'Settings & Diagnostics', true) + '</h1>' +
@@ -45,6 +51,23 @@
           '<div class="list-item">' +
             '<label class="small" for="set-rate"><strong>TTS গতি: <span id="lbl-rate">' + s.ttsRate + 'x</span></strong></label>' +
             '<input id="set-rate" type="range" min="0.55" max="1.1" step="0.05" value="' + s.ttsRate + '" style="accent-color:var(--color-primary);">' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card mt-md">' +
+          '<h2 class="section-title mb-sm">অফলাইন অডিও ক্যাশ (Service Worker)</h2>' +
+          '<p class="tiny muted mb-sm">যাচাইকৃত MP3 অডিও <code>assets/audio/</code>-এ যুক্ত থাকলে এক ক্লিকেই অফলাইনে সেভ করে নেওয়া যাবে।</p>' +
+          '<div class="small">' +
+            '<div class="list-item"><span>Service Worker</span><span class="badge ' + (cacheSum.swState === 'registered' ? 'badge-mastered' : 'badge-available') + '">' + esc(swLabel) + '</span></div>' +
+            '<div class="list-item"><span>Cache API (<code>sqlc-audio-v1</code>)</span><span class="badge ' + (cacheSum.cacheApiSupported ? 'badge-mastered' : 'badge-locked') + '">' + (cacheSum.cacheApiSupported ? 'সমর্থিত' : 'সমর্থিত নয়') + '</span></div>' +
+            '<div class="list-item"><span>আপলোডকৃত যাচাইকৃত অডিও</span><strong>' + cacheSum.configuredCount + ' / ' + cacheSum.totalSlots + '</strong></div>' +
+            '<div class="list-item"><span>অফলাইনে ক্যাশকৃত ফাইল</span><strong>' + cacheSum.cachedCount + '</strong></div>' +
+          '</div>' +
+          '<div id="audio-cache-progress" class="tiny muted mt-sm"></div>' +
+          '<div class="flex-wrap mt-md">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-cache-audio">অডিও অফলাইনে সেভ করুন</button>' +
+            '<button type="button" class="btn btn-subtle btn-sm" id="btn-clear-audio-cache">অডিও ক্যাশ মুছুন</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-tts-guide">Android আরবি TTS গাইড</button>' +
           '</div>' +
         '</div>' +
 
@@ -101,6 +124,31 @@
         var val = parseFloat(e.target.value);
         document.getElementById('lbl-rate').textContent = val + 'x';
         persist({ ttsRate: val });
+      });
+
+      document.getElementById('btn-cache-audio').addEventListener('click', function () {
+        var statusEl = document.getElementById('audio-cache-progress');
+        var btn = document.getElementById('btn-cache-audio');
+        btn.disabled = true;
+        if (statusEl) statusEl.textContent = 'যাচাইকৃত অডিও তালিকা পরীক্ষা করা হচ্ছে...';
+        SQLC.AudioService.cacheAllAudio(function (p) {
+          if (statusEl) statusEl.textContent = 'ডাউনলোড হচ্ছে: ' + p.done + '/' + p.total + ' (সফল: ' + p.downloaded + ')';
+        }).then(function (res) {
+          btn.disabled = false;
+          UI.toast(res.message_bn);
+          SQLC.Views.settings(container);
+        });
+      });
+
+      document.getElementById('btn-clear-audio-cache').addEventListener('click', function () {
+        SQLC.AudioService.clearAudioCache().then(function (res) {
+          UI.toast(res.message_bn);
+          SQLC.Views.settings(container);
+        });
+      });
+
+      document.getElementById('btn-tts-guide').addEventListener('click', function () {
+        UI.showModal('Android-এ আরবি TTS চালু করার নিয়ম', SQLC.AudioService.getTtsInstallGuideHtml());
       });
 
       document.getElementById('btn-export-json').addEventListener('click', function () {

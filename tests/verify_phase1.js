@@ -256,6 +256,35 @@ async function main() {
     assert.strictEqual(SQLC.STE.PIPELINE_STEPS.length, 9);
   });
 
+  // 10. Offline audio cache & sw.js checks
+  check('sw.js parses cleanly and all precached APP_SHELL_FILES exist', () => {
+    const swCode = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+    new vm.Script(swCode, { filename: 'sw.js' });
+    const match = swCode.match(/APP_SHELL_FILES\s*=\s*\[([\s\S]*?)\];/);
+    assert(match, 'APP_SHELL_FILES array missing in sw.js');
+    const paths = [...match[1].matchAll(/'(\.\/[^']*)'/g)].map(m => m[1]);
+    assert(paths.length > 25, 'Expected >25 precached files');
+    for (const p of paths) {
+      if (p === './') continue;
+      assert(fs.existsSync(path.join(ROOT, p)), 'Missing precached file in sw.js: ' + p);
+    }
+  });
+
+  await checkAsync('AudioService exposes 54 pending slots and honest cache reporting', async () => {
+    const slots = SQLC.AudioService.getAllAudioSlots();
+    assert.strictEqual(slots.length, 54);
+    assert.strictEqual(slots.filter(s => s.entity_type === 'letter').length, 29);
+    assert.strictEqual(slots.filter(s => s.entity_type === 'harakat_example').length, 24);
+    assert.strictEqual(slots.filter(s => s.entity_type === 'ayah').length, 1);
+    const sum = await SQLC.AudioService.getCacheSummary();
+    assert.strictEqual(sum.configuredCount, 0);
+    assert.strictEqual(sum.totalSlots, 54);
+    const res = await SQLC.AudioService.cacheAllAudio();
+    assert.strictEqual(res.ok, false);
+    assert.strictEqual(res.downloaded, 0);
+    assert(SQLC.AudioService.getTtsInstallGuideHtml().includes('Arabic'));
+  });
+
   console.log('\nPassed ' + passed + ' checks.\n');
 }
 
